@@ -1,5 +1,4 @@
 export interface Restaurante {
-    id: string;
     documentName: string;
     documentDescription: string;
     templateType: string;
@@ -53,4 +52,5 @@ export interface Restaurante {
     physicalUrl: string;
     dataXML: string;
     metadataXML: string;
+    id: string;
 }
