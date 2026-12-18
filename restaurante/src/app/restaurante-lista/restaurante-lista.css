@@ -57,7 +57,7 @@
 
 .section-title h2 {
   font-size: 36px;
-  color: #173e35;
+  color: #f4d7a1;
 }
 
 .total-pill {
@@ -299,4 +299,20 @@
     flex-direction: column;
     align-items: flex-start;
   }
+}
+/* Ordenar por */
+.sort-field label {
+  color: #f4d7a1;
+}
+
+/* Nombre Z-A */
+.sort-field .form-select {
+  color: #f4d7a1;
+  background-color: var(--forest-dark);
+}
+
+/* Restaurantes encontrados y resultados visibles */
+.results-bar,
+.results-bar strong {
+  color: #f4d7a1;
 }
