@@ -1,31 +1,217 @@
-.detail-page { padding-top: 26px; }
-.back-link { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; color: var(--forest); font-weight: 650; min-height: 44px; margin-bottom: 18px; }
-.back-link:hover { text-decoration: underline; }
-.detail-hero { position: relative; background: var(--forest); color: white; border-radius: 18px; overflow: hidden; display: grid; grid-template-columns: 1.4fr 1fr; min-height: 242px; }
-.detail-title { align-self: center; padding: 34px 40px; z-index: 1; min-width: 0; }
-.detail-title h1 { color: #fffdf6; font-size: clamp(34px, 5vw, 60px); margin: 12px 0; overflow-wrap: anywhere; }
-.detail-title p { color: #dce8df; font-size: 17px; }
-.detail-kicker { color: #f2cf99; font-size: 14px; font-weight: 750; text-transform: uppercase; letter-spacing: 1.1px; }
-.detail-illustration { background: #284638 url('/images/pintxos.webp') center / cover no-repeat; }
-.detail-grid { margin-top: 6px; }
-.info-card { padding: 28px; border: 1px solid var(--border); border-radius: var(--radius); background: white; height: 100%; }
-.info-card h2 { color: var(--forest); font-size: 26px; margin-bottom: 18px; }
-.description { font-size: 17px; line-height: 1.75; white-space: pre-line; overflow-wrap: anywhere; }
-.distinction { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
-.distinction span { padding: 7px 12px; border-radius: 8px; color: var(--forest); background: #f7ecd9; font-size: 14px; font-weight: 650; }
-.source-note { color: var(--muted); border-top: 1px solid var(--border); margin-top: 28px; padding-top: 16px; font-size: 13px; }
-.contact-list { margin: 0; }
-.contact-list > div { padding: 13px 0; border-bottom: 1px solid #edf0ea; }
-.contact-list > div:first-child { padding-top: 0; }
-.contact-list dt { color: var(--muted); font-size: 13px; font-weight: 650; margin-bottom: 3px; }
-.contact-list dd { font-weight: 550; margin: 0; overflow-wrap: anywhere; }
-.detail-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 22px; }
-@media (max-width: 767px) {
-  .detail-hero { grid-template-columns: 1fr; }
-  .detail-title { padding: 26px 24px; }
-  .detail-illustration { min-height: 140px; }
-  .info-card { padding: 22px; }
+/* ==================== PAGINA PRINCIPAL ==================== */
+
+.detail-page {
+  padding-top: 26px;
 }
-.detail-grid { align-items: flex-start; }
-.detail-illustration { position: relative; }
-.detail-illustration span { position: absolute; bottom: 10px; right: 12px; color: white; background: #102a22e8; border-radius: 6px; padding: 4px 8px; font-size: 12px; }
+
+
+/* ==================== ENLACE PARA VOLVER ==================== */
+
+.back-link {
+  display: inline-block;
+  color: var(--forest);
+  text-decoration: none;
+  font-weight: bold;
+  margin-bottom: 18px;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+
+/* ==================== CABECERA ==================== */
+
+/* Contenedor del nombre y la imagen del restaurante */
+
+.detail-hero {
+  display: flex;
+  background-color: var(--forest);
+  color: white;
+  border-radius: 18px;
+  overflow: hidden;
+  min-height: 242px;
+}
+
+
+/* ==================== TITULO ==================== */
+
+.detail-title {
+  width: 60%;
+  padding: 34px 40px;
+  box-sizing: border-box;
+}
+
+.detail-title h1 {
+  color: #fffdf6;
+  font-size: 40px;
+  margin: 12px 0;
+}
+
+.detail-title p {
+  color: #dce8df;
+  font-size: 17px;
+}
+
+/* Tipo de restaurante */
+
+.detail-kicker {
+  color: #f2cf99;
+  font-size: 14px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+
+/* ==================== IMAGEN ==================== */
+
+/* Imagen que aparece al lado del nombre */
+
+.detail-illustration {
+  width: 40%;
+  background-color: #284638;
+  background-image: url('/images/pintxos.webp');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+
+/* ==================== INFORMACION ==================== */
+
+.detail-grid {
+  margin-top: 6px;
+  align-items: flex-start;
+}
+
+
+/* ==================== TARJETAS ==================== */
+
+/* Estilo de las tarjetas de informacion y contacto */
+
+.info-card {
+  background-color: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+}
+
+.info-card h2 {
+  color: var(--forest);
+  font-size: 26px;
+  margin-bottom: 18px;
+}
+
+
+/* ==================== DESCRIPCION ==================== */
+
+.description {
+  font-size: 17px;
+  line-height: 1.75;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+
+/* ==================== PREMIOS ==================== */
+
+/* Estrellas Michelin y soles Repsol */
+
+.distinction {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.distinction span {
+  background-color: #f7ecd9;
+  color: var(--forest);
+  padding: 7px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+
+/* ==================== FUENTE DE LOS DATOS ==================== */
+
+.source-note {
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  margin-top: 28px;
+  padding-top: 16px;
+  font-size: 13px;
+}
+
+
+/* ==================== DATOS DE CONTACTO ==================== */
+
+.contact-list {
+  margin: 0;
+}
+
+/* Separacion entre los datos */
+
+.contact-list div {
+  padding: 13px 0;
+  border-bottom: 1px solid #edf0ea;
+}
+
+/* Nombre del campo */
+
+.contact-list dt {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 3px;
+}
+
+/* Valor del campo */
+
+.contact-list dd {
+  margin: 0;
+  font-weight: bold;
+  overflow-wrap: anywhere;
+}
+
+
+/* ==================== BOTONES ==================== */
+
+/* Colocamos los botones uno debajo del otro */
+
+.detail-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+
+/* ==================== VERSION MOVIL ==================== */
+
+/* Adaptamos la pagina a pantallas pequenas */
+
+@media (max-width: 767px) {
+
+  /* Colocamos la imagen debajo del titulo */
+
+  .detail-hero {
+    flex-direction: column;
+  }
+
+  .detail-title {
+    width: 100%;
+    padding: 26px 24px;
+  }
+
+  .detail-illustration {
+    width: 100%;
+    height: 140px;
+  }
+
+  .info-card {
+    padding: 22px;
+  }
+
+}
