@@ -1,0 +1,66 @@
+<!-- ==================== ACCESIBILIDAD ==================== -->
+
+<!-- Permite ir directamente al contenido de la pagina -->
+<a class="skip-link" href="#contenido"> Saltar al contenido </a>
+
+<!-- ==================== CABECERA ==================== -->
+
+<header class="site-header">
+  <div class="shell header-inner">
+    <!-- Logo y nombre de la pagina -->
+    <a class="brand" routerLink="/" aria-label="Mesa Euskadi, inicio">
+      <span class="brand-icon" aria-hidden="true">
+        <span></span>
+      </span>
+
+      <span>
+        Mesa <strong>Euskadi<span class="brand-dot">.</span></strong>
+      </span>
+    </a>
+
+    <!-- Menu de navegacion -->
+    <nav>
+      <a routerLink="/" class="nav-link"> Explorar restaurantes </a>
+    </nav>
+
+    <!-- Enlace a la pagina de donde sacamos los datos -->
+    <a
+      class="source-link"
+      href="https://opendata.euskadi.eus/"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Open Data Euskadi
+    </a>
+  </div>
+</header>
+
+<!-- ==================== CONTENIDO PRINCIPAL ==================== -->
+
+<!-- Aqui se muestra la pagina segun la ruta seleccionada -->
+
+<main id="contenido" tabindex="-1">
+  <router-outlet></router-outlet>
+</main>
+
+<!-- ==================== PIE DE PAGINA ==================== -->
+
+<footer class="site-footer">
+  <div class="shell footer-inner">
+    <!-- Nombre de la pagina -->
+    <span> <strong>Mesa Euskadi.</strong> · Restaurantes de Euskadi </span>
+
+    <!-- Enlace a la fuente de los datos -->
+    <span>
+      Datos de
+
+      <a
+        href="https://opendata.euskadi.eus/catalogo/-/restaurantes-asadores-sidrerias-bodegas-y-bares-de-pintxos-de-euskadi/"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Open Data Euskadi
+      </a>
+    </span>
+  </div>
+</footer>

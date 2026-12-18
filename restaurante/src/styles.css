@@ -1,0 +1,416 @@
+/* ==================== COLORES Y VARIABLES ==================== */
+
+/* Guardamos los colores que usamos en toda la pagina */
+
+:root {
+  --forest: #153d32;
+  --forest-dark: #0c3025;
+  --green: #376d57;
+  --amber: #e8ad58;
+  --canvas: #f7f6f0;
+  --surface: #fff;
+  --ink: #20342c;
+  --muted: #596961;
+  --border: #dce2d9;
+  --soft: #edf3eb;
+
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-body: Karla, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --radius: 14px;
+}
+
+/* ==================== ESTILOS GENERALES ==================== */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 280px;
+  background-color: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+a {
+  color: var(--forest);
+}
+
+a,
+button,
+select {
+  cursor: pointer;
+}
+
+p {
+  margin: 0;
+}
+
+/* ==================== TITULOS ==================== */
+
+h1,
+h2,
+h3 {
+  line-height: 1.15;
+}
+
+h1,
+h2 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+
+/* ==================== CONTENEDOR PRINCIPAL ==================== */
+
+/* Centramos el contenido y dejamos espacio a los lados */
+
+.shell {
+  width: calc(100% - 64px);
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* ==================== CABECERA ==================== */
+
+.site-header {
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+/* Colocamos el logo y los enlaces en la misma fila */
+
+.header-inner {
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+/* ==================== NOMBRE DE LA PAGINA ==================== */
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--forest);
+  text-decoration: none;
+  font-size: 23px;
+  font-family: var(--font-display);
+  white-space: nowrap;
+  letter-spacing: -0.8px;
+}
+
+.brand strong {
+  font-weight: bold;
+}
+
+.brand-dot {
+  color: #b46c20;
+}
+
+/* ==================== LOGO ==================== */
+
+/* Circulo verde del logo */
+
+.brand-icon {
+  width: 39px;
+  height: 39px;
+  border-radius: 50%;
+  background-color: var(--forest);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+/* Circulo exterior del plato */
+
+.brand-icon::before {
+  content: "";
+  width: 20px;
+  height: 20px;
+  border: 1.7px solid #f4d7a1;
+  border-radius: 50%;
+  position: absolute;
+}
+
+/* Circulo interior del plato */
+
+.brand-icon span {
+  width: 13px;
+  height: 13px;
+  border: 1px solid #f4d7a1;
+  border-radius: 50%;
+}
+
+/* Cubierto que aparece al lado del plato */
+
+.brand-icon::after {
+  content: "";
+  width: 3px;
+  height: 18px;
+  background-color: #f4d7a1;
+  position: absolute;
+  right: 6px;
+  border-radius: 3px;
+  transform: rotate(12deg);
+}
+
+/* ==================== MENU DE NAVEGACION ==================== */
+
+.nav-link {
+  color: var(--forest);
+  font-weight: bold;
+  padding: 12px 4px;
+  border-bottom: 2px solid var(--green);
+}
+
+/* ==================== ENLACE OPEN DATA ==================== */
+
+.source-link {
+  color: var(--muted);
+  font-size: 14px;
+  text-decoration: none;
+  padding: 12px 0;
+}
+
+.source-link:hover {
+  text-decoration: underline;
+}
+
+/* ==================== ACCESIBILIDAD ==================== */
+
+/* Mostramos un borde al navegar con el teclado */
+
+:focus-visible {
+  outline: 3px solid #a34a08;
+  outline-offset: 3px;
+}
+
+/* Enlace para saltar directamente al contenido */
+
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -100px;
+  background-color: var(--forest-dark);
+  color: white;
+  padding: 12px 18px;
+  border-radius: 6px;
+  z-index: 99;
+}
+
+.skip-link:focus {
+  top: 8px;
+}
+
+/* ==================== CONTENIDO PRINCIPAL ==================== */
+
+/* Dejamos una altura minima para mantener el footer abajo */
+
+main {
+  min-height: calc(100vh - 150px);
+}
+
+/* ==================== PIE DE PAGINA ==================== */
+
+.site-footer {
+  margin-top: 40px;
+  border-top: 1px solid var(--border);
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 24px 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.footer-inner strong {
+  color: var(--forest);
+}
+
+.footer-inner a:hover {
+  text-decoration: underline;
+}
+
+/* ==================== BOTONES ==================== */
+
+/* Estilo comun para todos los botones */
+
+.btn {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: bold;
+  border-radius: 8px;
+  padding: 10px 18px;
+}
+
+/* ==================== BOTON AMARILLO ==================== */
+
+.btn-amber {
+  background-color: var(--amber);
+  border: 1px solid var(--amber);
+  color: var(--forest-dark);
+}
+
+.btn-amber:hover {
+  background-color: #f5c27b;
+  border-color: #f5c27b;
+  color: var(--forest-dark);
+}
+
+/* ==================== BOTON VERDE ==================== */
+
+.btn-forest {
+  background-color: var(--forest);
+  border: 1px solid var(--forest);
+  color: white;
+}
+
+.btn-forest:hover {
+  background-color: var(--forest-dark);
+  border-color: var(--forest-dark);
+  color: white;
+}
+
+/* ==================== BOTON CON BORDE ==================== */
+
+.btn-outline-forest {
+  background-color: transparent;
+  border: 1px solid var(--green);
+  color: var(--forest);
+}
+
+.btn-outline-forest:hover {
+  background-color: var(--soft);
+  border-color: var(--forest-dark);
+  color: var(--forest-dark);
+}
+
+/* ==================== BOTON DESACTIVADO ==================== */
+
+.btn:disabled {
+  opacity: 0.58;
+  cursor: not-allowed;
+}
+
+/* ==================== FORMULARIOS ==================== */
+
+/* Estilo de los campos de texto y los select */
+
+.form-control,
+.form-select {
+  min-height: 46px;
+  border: 1px solid #cbd6cc;
+  border-radius: 8px;
+  color: var(--ink);
+  font-size: 15px;
+  background-color: white;
+}
+
+/* Cambiamos el borde al seleccionar un campo */
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px #376d5725;
+}
+
+.form-control::placeholder {
+  color: #65756a;
+}
+
+/* ==================== MENSAJES DE ESTADO ==================== */
+
+/* Tarjeta para los mensajes de carga y error */
+
+.state-card {
+  background-color: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 44px 24px;
+  text-align: center;
+  color: var(--muted);
+  margin: 16px 0;
+}
+
+.state-card h1,
+.state-card h3 {
+  color: var(--forest);
+  margin-bottom: 12px;
+}
+
+.state-card .btn {
+  margin-top: 20px;
+}
+
+/* ==================== MENSAJE DE ERROR ==================== */
+
+/* Ponemos un borde rojo cuando ocurre un error */
+
+.error-state {
+  border-left: 4px solid #b44735;
+}
+
+/* ==================== VERSION MOVIL ==================== */
+
+/* Adaptamos la pagina a pantallas pequenas */
+
+@media (max-width: 767px) {
+  .shell {
+    width: calc(100% - 32px);
+  }
+
+  .header-inner {
+    min-height: 64px;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px 0;
+  }
+
+  .brand {
+    font-size: 21px;
+  }
+
+  .brand-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .nav-link {
+    font-size: 14px;
+    padding: 9px 0;
+  }
+
+  /* Ocultamos este enlace para dejar mas espacio */
+
+  .source-link {
+    display: none;
+  }
+
+  .form-control,
+  .form-select {
+    font-size: 16px;
+  }
+}
+
+/* ==================== MOVILES MUY PEQUENOS ==================== */
+
+@media (max-width: 385px) {
+  .header-inner {
+    justify-content: center;
+  }
+}
