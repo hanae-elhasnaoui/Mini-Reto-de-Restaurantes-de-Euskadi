@@ -2,18 +2,10 @@ import { Component, OnInit, computed, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { NgxPaginationModule } from 'ngx-pagination';
+
 import { Restaurante } from '../restaurante';
 import { Restaurantes } from '../restaurantes';
 import { municipio, normalizar, opciones, territorio, tipo } from '../datos';
-
-interface Filtros {
-  busqueda: string;
-  territorio: string;
-  municipio: string;
-  tipo: string;
-  orden: string;
-  pagina: number;
-}
 
 @Component({
   selector: 'app-restaurante-lista',
@@ -22,16 +14,24 @@ interface Filtros {
   styleUrl: './restaurante-lista.css'
 })
 export class RestauranteLista implements OnInit {
-  constructor(private servicio: Restaurantes, private router: Router) {}
-  private claveFiltros = 'mesa-euskadi-filtros';
+
+  constructor(
+    private servicio: Restaurantes,
+    private router: Router
+  ) {}
+
+  // Datos y filtros
   restaurantes = signal<Restaurante[]>([]);
+
   cargando = signal(true);
   error = signal('');
+
   busqueda = signal('');
   territorioElegido = signal('');
   municipioElegido = signal('');
   tipoElegido = signal('');
   orden = signal('original');
+
   pagina = signal(1);
   porPagina = 10;
 
@@ -39,64 +39,128 @@ export class RestauranteLista implements OnInit {
   territorio = territorio;
   tipo = tipo;
 
-  // Los signals calculados se actualizan automáticamente cuando cambian los filtros.
-  territorios = computed(() => opciones(this.restaurantes().map(territorio)));
-  tipos = computed(() => opciones(this.restaurantes().map(tipo)));
+  private claveFiltros = 'mesa-euskadi-filtros';
 
+  // Obtener territorios y tipos sin duplicados
+  territorios = computed(() =>
+    opciones(this.restaurantes().map(territorio))
+  );
+
+  tipos = computed(() =>
+    opciones(this.restaurantes().map(tipo))
+  );
+
+  // Filtrar por territorio
   porTerritorio = computed(() => {
-    const seleccionado = this.territorioElegido();
-    return this.restaurantes().filter(r => !seleccionado || territorio(r) === seleccionado);
+    return this.restaurantes().filter(r =>
+      this.territorioElegido() === '' ||
+      territorio(r) === this.territorioElegido()
+    );
   });
 
-  municipios = computed(() => opciones(this.porTerritorio().map(municipio)));
+  // Municipios del territorio seleccionado
+  municipios = computed(() =>
+    opciones(this.porTerritorio().map(municipio))
+  );
 
+  // Aplicar todos los filtros
   filtrados = computed(() => {
+
     const texto = normalizar(this.busqueda());
     const elegido = normalizar(this.municipioElegido());
-    const categoria = this.tipoElegido();
+
     const lista = this.porTerritorio().filter(r => {
+
       const nombreMunicipio = normalizar(municipio(r));
+
       return nombreMunicipio.includes(texto)
-        && (!elegido || nombreMunicipio === elegido)
-        && (!categoria || tipo(r) === categoria);
+        && (elegido === '' || nombreMunicipio === elegido)
+        && (this.tipoElegido() === '' || tipo(r) === this.tipoElegido());
+
     });
-    if (this.orden() === 'az') lista.sort((a, b) => a.documentName.localeCompare(b.documentName, 'es'));
-    if (this.orden() === 'za') lista.sort((a, b) => b.documentName.localeCompare(a.documentName, 'es'));
+
+    // Ordenar por nombre
+    if (this.orden() === 'az') {
+      lista.sort((a, b) =>
+        a.documentName.localeCompare(b.documentName)
+      );
+    }
+
+    if (this.orden() === 'za') {
+      lista.sort((a, b) =>
+        b.documentName.localeCompare(a.documentName)
+      );
+    }
+
     return lista;
   });
 
-  totalPaginas = computed(() => Math.max(1, Math.ceil(this.filtrados().length / this.porPagina)));
-  inicioVisible = computed(() => this.filtrados().length ? (this.pagina() - 1) * this.porPagina + 1 : 0);
-  finVisible = computed(() => Math.min(this.pagina() * this.porPagina, this.filtrados().length));
+  // Información de paginación
+  totalPaginas = computed(() =>
+    Math.max(1, Math.ceil(this.filtrados().length / this.porPagina))
+  );
 
+  inicioVisible = computed(() =>
+    this.filtrados().length === 0
+      ? 0
+      : (this.pagina() - 1) * this.porPagina + 1
+  );
+
+  finVisible = computed(() =>
+    Math.min(
+      this.pagina() * this.porPagina,
+      this.filtrados().length
+    )
+  );
+
+  // Cargar datos al iniciar
   ngOnInit(): void {
     this.recuperarFiltros();
     this.cargar();
   }
 
   cargar(): void {
+
     this.cargando.set(true);
     this.error.set('');
+
     this.servicio.todos().subscribe({
+
       next: lista => {
+
         this.restaurantes.set(lista);
-        // Comprobación exigida por el reto.
+
         console.log('Restaurantes cargados:', lista.length);
         console.log(lista);
-        if (!this.territorios().includes(this.territorioElegido())) this.territorioElegido.set('');
-        if (!this.municipios().includes(this.municipioElegido())) this.municipioElegido.set('');
-        if (!this.tipos().includes(this.tipoElegido())) this.tipoElegido.set('');
-        const max = Math.max(1, Math.ceil(this.filtrados().length / this.porPagina));
-        if (this.pagina() > max) this.pagina.set(1);
+
+        if (!this.territorios().includes(this.territorioElegido())) {
+          this.territorioElegido.set('');
+        }
+
+        if (!this.municipios().includes(this.municipioElegido())) {
+          this.municipioElegido.set('');
+        }
+
+        if (!this.tipos().includes(this.tipoElegido())) {
+          this.tipoElegido.set('');
+        }
+
+        if (this.pagina() > this.totalPaginas()) {
+          this.pagina.set(1);
+        }
+
         this.cargando.set(false);
       },
+
       error: () => {
-        this.error.set('No se pudo conectar con json-server. Comprueba que está activo en el puerto 3000.');
+        this.error.set('No se pudo conectar con json-server.');
         this.cargando.set(false);
       }
+
     });
   }
 
+  // Cambiar filtros
   cambiarBusqueda(valor: string): void {
     this.busqueda.set(valor);
     this.reiniciarPagina();
@@ -104,7 +168,6 @@ export class RestauranteLista implements OnInit {
 
   cambiarTerritorio(valor: string): void {
     this.territorioElegido.set(valor);
-    // El municipio anterior puede pertenecer a otro territorio.
     this.municipioElegido.set('');
     this.reiniciarPagina();
   }
@@ -129,50 +192,78 @@ export class RestauranteLista implements OnInit {
     this.guardarFiltros();
   }
 
+  private reiniciarPagina(): void {
+    this.pagina.set(1);
+    this.guardarFiltros();
+  }
+
+  // Limpiar todos los filtros
   limpiar(): void {
     this.busqueda.set('');
     this.territorioElegido.set('');
     this.municipioElegido.set('');
     this.tipoElegido.set('');
     this.orden.set('original');
+
     this.reiniciarPagina();
   }
 
+  // Elegir un restaurante al azar
   aleatorio(): void {
-    // Solo respeta el territorio, no el municipio ni el tipo (paso 12).
-    const candidatos = this.porTerritorio();
-    if (candidatos.length === 0) return;
-    const indice = Math.floor(Math.random() * candidatos.length);
-    this.guardarFiltros();
-    this.router.navigate(['/detalle', candidatos[indice].id]);
+
+    const lista = this.porTerritorio();
+
+    if (lista.length === 0) return;
+
+    const indice = Math.floor(Math.random() * lista.length);
+
+    this.router.navigate(['/detalle', lista[indice].id]);
   }
 
-  private reiniciarPagina(): void {
-    this.pagina.set(1);
-    this.guardarFiltros();
-  }
-
-  // Solo guardamos filtros, nunca ids temporales de json-server.
+  // Guardar filtros en localStorage
   private guardarFiltros(): void {
-    const filtros: Filtros = {
-      busqueda: this.busqueda(), territorio: this.territorioElegido(),
-      municipio: this.municipioElegido(), tipo: this.tipoElegido(),
-      orden: this.orden(), pagina: this.pagina()
+
+    const filtros = {
+      busqueda: this.busqueda(),
+      territorio: this.territorioElegido(),
+      municipio: this.municipioElegido(),
+      tipo: this.tipoElegido(),
+      orden: this.orden(),
+      pagina: this.pagina()
     };
-    try { localStorage.setItem(this.claveFiltros, JSON.stringify(filtros)); } catch { /* El navegador puede bloquear el almacenamiento. */ }
+
+    try {
+      localStorage.setItem(
+        this.claveFiltros,
+        JSON.stringify(filtros)
+      );
+    } catch {
+      console.log('No se pudieron guardar los filtros');
+    }
   }
 
+  // Recuperar filtros guardados
   private recuperarFiltros(): void {
+
     try {
-      const texto = localStorage.getItem(this.claveFiltros);
-      if (!texto) return;
-      const f = JSON.parse(texto) as Filtros;
-      this.busqueda.set(typeof f.busqueda === 'string' ? f.busqueda : '');
-      this.territorioElegido.set(typeof f.territorio === 'string' ? f.territorio : '');
-      this.municipioElegido.set(typeof f.municipio === 'string' ? f.municipio : '');
-      this.tipoElegido.set(typeof f.tipo === 'string' ? f.tipo : '');
-      this.orden.set(f.orden === 'az' || f.orden === 'za' ? f.orden : 'original');
-      this.pagina.set(typeof f.pagina === 'number' && Number.isInteger(f.pagina) && f.pagina > 0 ? f.pagina : 1);
-    } catch { /* Si el JSON guardado es inválido, se mantienen los valores iniciales. */ }
+
+      const datos = localStorage.getItem(this.claveFiltros);
+
+      if (datos) {
+
+        const filtros = JSON.parse(datos);
+
+        this.busqueda.set(filtros.busqueda || '');
+        this.territorioElegido.set(filtros.territorio || '');
+        this.municipioElegido.set(filtros.municipio || '');
+        this.tipoElegido.set(filtros.tipo || '');
+        this.orden.set(filtros.orden || 'original');
+        this.pagina.set(filtros.pagina || 1);
+
+      }
+
+    } catch {
+      console.log('No se pudieron recuperar los filtros');
+    }
   }
 }
